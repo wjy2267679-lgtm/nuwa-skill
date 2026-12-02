@@ -151,14 +151,13 @@ def cutting():
             h = END_JACK
             ax.add_patch(Polygon([(5, 50), (377, 50), (191, 50 + h)], fc="#c9e4a6", ec="k"))
             ax.add_patch(Polygon([(191, 50 + h), (563, 50 + h), (377, 50)], fc="#c9e4a6", ec="k"))
-            ax.text(191, 80, f"山面 底372 高{h:.0f}", ha="center", fontsize=8)
-            ax.text(377, 50 + h - 30, f"山面 底372 高{h:.0f}", ha="center", fontsize=8)
-            for j in range(16):
+            ax.text(191, 80, f"山面(可选) 底372 高{h:.0f}", ha="center", fontsize=8)
+            ax.text(377, 50 + h - 30, f"山面(可选) 底372 高{h:.0f}", ha="center", fontsize=8)
+            for j in range(24):
                 x, y = 10 + (j % 8) * 30, 195 + (j // 8) * 30
                 ax.add_patch(Polygon([(x, y), (x + 25, y), (x, y + 25)], fc="#bbb", ec="k"))
-            ax.text(10, 262, "节点板 16 块（直角边25三角形）", fontsize=8)
-            ax.add_patch(Rectangle((0, 290), 450, 20, fc="#eee", ec="k", ls="--"))
-            ax.text(225, 300, "脊帽 450×20（可选，不贴省 2 g）", ha="center", va="center", fontsize=8)
+            ax.text(10, 290, "节点板 24 块（直角边25三角形）：中屋架每榀8、端屋架每榀4", fontsize=8)
+            ax.text(250, 330, "山面三角为可选：规则允许不封板就不剪（省约18 g）；不做脊帽", fontsize=8, color="#b00")
             ax.text(270, 360, "其余留作试验件/补片", fontsize=8, color="gray")
         ax.set_xlim(-10, 610); ax.set_ylim(-10, 410); ax.set_aspect("equal")
         ax.set_title(thk + "（400×600）")
